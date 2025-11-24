@@ -35,7 +35,7 @@ open class CameraViewController: HXBaseViewController, CameraViewControllerProto
     
     var previewView: CameraPreviewView!
     var normalPreviewView: CameraNormalPreviewView!
-    var cameraManager: CameraManager!
+    public var cameraManager: CameraManager!
     var bottomView: CameraBottomView!
     var topMaskLayer: CAGradientLayer!
     #if HXPICKER_ENABLE_CAMERA_LOCATION

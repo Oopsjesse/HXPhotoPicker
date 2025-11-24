@@ -9,7 +9,7 @@ import UIKit
 
 #if !targetEnvironment(macCatalyst)
 extension CameraViewController: CameraBottomViewDelegate {
-    func bottomView(beganTakePictures bottomView: CameraBottomView) {
+    public func bottomView(beganTakePictures bottomView: CameraBottomView) {
         if !cameraManager.session.isRunning {
             return
         }
@@ -51,7 +51,7 @@ extension CameraViewController: CameraBottomViewDelegate {
             PhotoManager.HUDView.showInfo(with: .textManager.camera.captureFailedHudTitle.text, delay: 1.5, animated: true, addedTo: view)
         }
     }
-    func bottomView(beganRecording bottomView: CameraBottomView) {
+    public func bottomView(beganRecording bottomView: CameraBottomView) {
         cameraManager.startRecording { [weak self] duration in
             self?.bottomView.startTakeMaskLayerPath(duration: duration)
         } progress: { [weak self] _, time in
@@ -97,17 +97,17 @@ extension CameraViewController: CameraBottomViewDelegate {
             PhotoManager.HUDView.showInfo(with: text, delay: 1.5, animated: true, addedTo: view)
         }
     }
-    func bottomView(endRecording bottomView: CameraBottomView) {
+    public func bottomView(endRecording bottomView: CameraBottomView) {
         cameraManager.stopRecording()
     }
-    func bottomView(longPressDidBegan bottomView: CameraBottomView) {
+    public func bottomView(longPressDidBegan bottomView: CameraBottomView) {
         if config.cameraType == .metal {
             currentZoomFacto = previewView.effectiveScale
         }else {
             currentZoomFacto = normalPreviewView.effectiveScale
         }
     }
-    func bottomView(_ bottomView: CameraBottomView, longPressDidChanged scale: CGFloat) {
+    public func bottomView(_ bottomView: CameraBottomView, longPressDidChanged scale: CGFloat) {
         let remaining: CGFloat
         if config.cameraType == .metal {
             remaining = previewView.maxScale - currentZoomFacto
@@ -117,17 +117,17 @@ extension CameraViewController: CameraBottomViewDelegate {
         let zoomScale = currentZoomFacto + remaining * scale
         cameraManager.zoomFacto = zoomScale
     }
-    func bottomView(longPressDidEnded bottomView: CameraBottomView) {
+    public func bottomView(longPressDidEnded bottomView: CameraBottomView) {
         if config.cameraType == .metal {
             previewView.effectiveScale = cameraManager.zoomFacto
         }else {
             normalPreviewView.effectiveScale = cameraManager.zoomFacto
         }
     }
-    func bottomView(didBackButton bottomView: CameraBottomView) {
+    public func bottomView(didBackButton bottomView: CameraBottomView) {
         backClick(true)
     }
-    func bottomView(
+    public func bottomView(
         _ bottomView: CameraBottomView,
         didChangeTakeType takeType: CameraBottomViewTakeType
     ) {

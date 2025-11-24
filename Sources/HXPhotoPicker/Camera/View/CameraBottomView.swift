@@ -8,7 +8,7 @@
 import UIKit
 
 #if !targetEnvironment(macCatalyst)
-protocol CameraBottomViewDelegate: AnyObject {
+public protocol CameraBottomViewDelegate: AnyObject {
     func bottomView(beganTakePictures bottomView: CameraBottomView)
     func bottomView(beganRecording bottomView: CameraBottomView)
     func bottomView(endRecording bottomView: CameraBottomView)
@@ -19,20 +19,20 @@ protocol CameraBottomViewDelegate: AnyObject {
     func bottomView(_ bottomView: CameraBottomView, didChangeTakeType takeType: CameraBottomViewTakeType)
 }
 
-class CameraBottomView: UIView {
+public class CameraBottomView: UIView {
     weak var delegate: CameraBottomViewDelegate?
-    private var backButton: UIButton!
-    private var maskLayer: CAGradientLayer!
-    private var takeMaskLayer: CAShapeLayer!
-    private var takeBgView: UIVisualEffectView!
-    private var takeView: UIView!
-    private var tapGesture: UITapGestureRecognizer!
-    private var longPress: UILongPressGestureRecognizer!
-    private var tipLb: UILabel!
-    private var typeView: UIView!
-    private var photoButton: UIButton!
-    private var videoButton: UIButton!
-    private var videoTimeLb: UILabel!
+     var backButton: UIButton!
+     var maskLayer: CAGradientLayer!
+     var takeMaskLayer: CAShapeLayer!
+     var takeBgView: UIVisualEffectView!
+     var takeView: UIView!
+     var tapGesture: UITapGestureRecognizer!
+     var longPress: UILongPressGestureRecognizer!
+     var tipLb: UILabel!
+     var typeView: UIView!
+     var photoButton: UIButton!
+     var videoButton: UIButton!
+     var videoTimeLb: UILabel!
     
     var isGestureEnable: Bool = false {
         didSet {
@@ -212,14 +212,14 @@ class CameraBottomView: UIView {
             self.tipLb.alpha = 0
         }
     }
-    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+    public override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         if takePhotoMode == .click && typeView.frame.contains(point) {
             return true
         }
         return super.point(inside: point, with: event)
     }
     
-    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+    public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let zqmargin: CGFloat = -10
         let clickArea = backButton.frame.insetBy(dx: zqmargin, dy: zqmargin)
         if clickArea.contains(point) && backButton.isUserInteractionEnabled {
@@ -228,7 +228,7 @@ class CameraBottomView: UIView {
         return super.hitTest(point, with: event)
     }
     
-    override func layoutSubviews() {
+    public override func layoutSubviews() {
         super.layoutSubviews()
         maskLayer.frame = CGRect(x: 0, y: -20, width: width, height: height + UIDevice.bottomMargin + 20)
         backButton.x = width * 0.5 - 120

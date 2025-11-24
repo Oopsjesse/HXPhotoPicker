@@ -9,7 +9,7 @@ import UIKit
 import AVFoundation
 
 #if !targetEnvironment(macCatalyst)
-class CameraManager: NSObject {
+public class CameraManager: NSObject {
     let config: CameraConfiguration
     
     let sessionQueue: DispatchQueue = .init(
@@ -546,14 +546,14 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
         }
         photoOutput.capturePhoto(with: photoCaptureSettings(), delegate: self)
     }
-    func photoOutput(
+    public func photoOutput(
         _ output: AVCapturePhotoOutput,
         willCapturePhotoFor resolvedSettings: AVCaptureResolvedPhotoSettings
     ) {
         photoWillCapture?()
     }
     
-    func photoOutput(
+    public func photoOutput(
         _ output: AVCapturePhotoOutput,
         didFinishProcessingPhoto photoSampleBuffer: CMSampleBuffer?,
         previewPhoto previewPhotoSampleBuffer: CMSampleBuffer?,
@@ -586,7 +586,7 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
     }
     
     @available(iOS 11.0, *)
-    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+    public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         guard let photoPixelBuffer = photo.previewPixelBuffer else {
             photoCompletion?(nil)
             return
@@ -705,7 +705,7 @@ extension CameraManager {
 
 extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate,
                          AVCaptureAudioDataOutputSampleBufferDelegate {
-    func captureOutput(
+    public func captureOutput(
         _ output: AVCaptureOutput,
         didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
